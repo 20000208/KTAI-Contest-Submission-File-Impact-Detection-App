@@ -83,7 +83,9 @@ class UpdateChecker(context: Context, private val scope: CoroutineScope, private
   /** [force] 가 아니면 6시간에 한 번만 실제로 확인합니다. */
   suspend fun check(force: Boolean = false): UpdateCheckResult = mutex.withLock {
     val now = System.currentTimeMillis()
-    if (!force && now - prefs.getLong(K_LAST, 0L) < INTERVAL_MS) {
+    val elapsed = now - prefs.getLong(K_LAST, 0L)
+    // 휴대폰 시계를 뒤로 돌려 elapsed 가 음수가 되면 기다리지 않고 다시 확인합니다.
+    if (!force && elapsed in 0 until INTERVAL_MS) {
       return if (_available.value != null) UpdateCheckResult.UPDATE else UpdateCheckResult.LATEST
     }
     _checking.value = true

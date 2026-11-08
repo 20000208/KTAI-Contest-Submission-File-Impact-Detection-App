@@ -25,5 +25,7 @@ class App : Application() {
     engine = GuardEngine(this, settings, AppDatabase.get(this).fallLogDao(), scope)
     updates = UpdateChecker(this, scope, BuildConfig.VERSION_CODE)
     Notifications.createChannels(this)
+    // 이미 새 버전을 설치했으면 남아 있는 '새 업데이트가 있어요' 알림을 지웁니다.
+    if (updates.available.value == null) Notifications.cancelUpdate(this)
   }
 }

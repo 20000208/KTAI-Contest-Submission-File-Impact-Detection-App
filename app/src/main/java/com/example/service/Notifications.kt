@@ -172,6 +172,11 @@ object Notifications {
     NotificationManagerCompat.from(context).cancel(ID_ALERT)
   }
 
+  /** '내려받기' 버튼은 알림을 지우지 않으므로, 새 버전을 설치한 뒤 남은 알림을 지울 때 씁니다. */
+  fun cancelUpdate(context: Context) {
+    runCatching { NotificationManagerCompat.from(context).cancel(ID_UPDATE) }
+  }
+
   fun canPost(context: Context): Boolean =
     Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
       ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
